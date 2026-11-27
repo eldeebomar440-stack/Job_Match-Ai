@@ -1,0 +1,38 @@
+{
+  "model": "Logistic Regression",
+  "validation_micro_f1": 0.7283132109707586,
+  "test_metrics": {
+    "Micro F1": 0.731585808734519,
+    "Macro F1": 0.535585678252935,
+    "Weighted F1": 0.7053187834201058,
+    "Precision": 0.7800724817554485,
+    "Recall": 0.6887739446806646,
+    "Hamming Loss": 0.026619384360361358,
+    "Subset Accuracy": 0.684519892968373
+  },
+  "domains": [
+    "Accounting & Finance",
+    "Cloud & DevOps",
+    "Creative & Design",
+    "Customer Service",
+    "Cybersecurity",
+    "Data Engineering",
+    "Data Science & Analytics",
+    "Education & Training",
+    "Engineering (General)",
+    "Healthcare & Medical",
+    "Human Resources",
+    "Legal",
+    "Machine Learning / AI",
+    "Marketing & PR",
+    "Operations & Logistics",
+    "Project Management",
+    "Sales & Retail",
+    "Software Engineering",
+    "Writing & Content"
+  ],
+  "dataset_file": "jobs_merged_final.csv",
+  "label_source": "weak labels inferred from job titles",
+  "job_count": 305721,
+  "training_rows": 212770
+}

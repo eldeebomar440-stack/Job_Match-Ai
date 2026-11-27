@@ -1,0 +1,16 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+ahmedsherif cv.pdf
+data/
+uploads/
+venv/
+*.pkl
+Dataset/
+output/
+data/
+*.csv
+*.xlsx
