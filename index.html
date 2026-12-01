@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="./logo.png?v=5" type="image/png">
+  <title>JobMatch AI</title>
+  <meta name="description" content="AI-powered job recommendations, live vacancy search, and resume skill intelligence.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" href="./logo.png?v=5" type="image/png">
+<link rel="stylesheet" href="./styles.css?v=5">
+</head>
+<body>
+
+<a class="skip-link" href="#mainContent">Skip to content</a>
+
+<!-- ===== SIDEBAR ===== -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <a href="/" class="brand-logo-link" aria-label="JobMatch AI">
+      <img src="./logo.png?v=5" alt="JobMatch AI" class="brand-logo-img">
+    </a>
+  </div>
+
+  <nav class="sidebar-nav" aria-label="Primary navigation">
+    <button class="nav-item" data-view="dashboard" id="nav-dashboard">
+      <span class="nav-icon"><i class="fas fa-chart-line"></i></span>
+      <span class="nav-label">Dashboard</span>
+    </button>
+    <button class="nav-item active" data-view="recommend" id="nav-recommend">
+      <span class="nav-icon"><i class="fas fa-bullseye"></i></span>
+      <span class="nav-label">Job Matches</span>
+    </button>
+    <button class="nav-item" data-view="search-jobs" id="nav-search-jobs">
+      <span class="nav-icon"><i class="fas fa-search"></i></span>
+      <span class="nav-label">Search Jobs</span>
+    </button>
+    <button class="nav-item" data-view="applications" id="nav-applications">
+      <span class="nav-icon"><i class="fas fa-paper-plane"></i></span>
+      <span class="nav-label">My Applications</span>
+    </button>
+    <button class="nav-item" data-view="saved-jobs" id="nav-saved-jobs">
+      <span class="nav-icon"><i class="fas fa-bookmark"></i></span>
+      <span class="nav-label">Saved Jobs</span>
+    </button>
+    <button class="nav-item" data-view="viewed-jobs" id="nav-viewed-jobs">
+      <span class="nav-icon"><i class="fas fa-history"></i></span>
+      <span class="nav-label">Viewed Jobs</span>
+    </button>
+    <button class="nav-item" data-view="cv-analyzer" id="nav-cv-analyzer">
+      <span class="nav-icon"><i class="fas fa-file-alt"></i></span>
+      <span class="nav-label">CV Analyzer</span>
+    </button>
+    <button class="nav-item" data-view="cv-builder" id="nav-cv-builder">
+      <span class="nav-icon"><i class="fas fa-pencil-ruler"></i></span>
+      <span class="nav-label">CV Builder</span>
+    </button>
+    <button class="nav-item" data-view="profile" id="nav-profile">
+      <span class="nav-icon"><i class="fas fa-user-cog"></i></span>
+      <span class="nav-label">My Profile</span>
+    </button>
+  </nav>
+
+  <div class="sidebar-footer" id="sidebarFooter">
+    <div id="sidebarGuestActions" style="display:flex;flex-direction:column;gap:8px;">
+      <button type="button" class="btn-primary btn-sm full" onclick="openAuthView('login')">
+        <i class="fas fa-sign-in-alt"></i> Sign In
+      </button>
+      <button type="button" class="btn-ghost btn-sm full" onclick="openAuthView('register')">
+        <i class="fas fa-user-plus"></i> Create Account
+      </button>
+    </div>
+    <div id="sidebarUserCard" style="display:none;">
+      <div class="user-card">
+        <div class="user-avatar" id="sidebarAvatar">U</div>
+        <div class="user-card-meta">
+          <div class="user-card-name" id="sidebarUserName">User</div>
+          <div class="user-card-email" id="sidebarUserEmail">user@example.com</div>
+        </div>
+      </div>
+      <button type="button" class="btn-ghost btn-sm full" onclick="logoutUser()" style="margin-top:8px;">
+        <i class="fas fa-sign-out-alt"></i> Log Out
+      </button>
+    </div>
+  </div>
+</aside>
+
+<!-- ===== MAIN WORKSPACE ===== -->
+<main class="main" id="mainContent">
+
+  <!-- ===== TOPBAR ===== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="topbar-btn" onclick="toggleSidebar()" title="Toggle navigation" aria-label="Toggle navigation" aria-controls="sidebar" aria-expanded="false" id="menuToggle">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="topbar-title-group">
+        <h2 id="pageTitle">Job Matches</h2>
+        <span class="breadcrumb" id="breadcrumb">AI-ranked roles &amp; instant live apply</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div id="topbarGuestBtns" style="display:flex;gap:8px;align-items:center;">
+        <button type="button" class="btn-ghost btn-sm" onclick="openAuthView('login')">Sign In</button>
+        <button type="button" class="btn-primary btn-sm" onclick="openAuthView('register')">Get Started</button>
+      </div>
+      <div id="topbarUserBtns" style="display:none;gap:8px;align-items:center;">
+        <button type="button" class="btn-ghost btn-sm" onclick="switchView('profile')">
+          <i class="fas fa-user-circle"></i> <span id="topbarUserName">Profile</span>
+        </button>
+      </div>
+      <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Switch Light/Dark Mode" aria-label="Toggle theme">
+        <i class="fas fa-moon" id="themeIcon"></i>
+        <span id="themeLabel">Dark</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== JOB MATCHES ===== -->
+  <section id="recommend" class="view active-view">
+    <div class="page-simple-header">
+      <h1>Job Matches</h1>
+    </div>
+
+    <div class="view-layout">
+      <div class="panel-container profile-panel">
+        <div class="panel-header">
+          <div>
+            <h2>Matching Profile</h2>
+            <p>Add your top skills or import them directly from your CV.</p>
+          </div>
+          <button type="button" class="btn-ghost" onclick="document.getElementById('quickCvFile').click()">
+            <i class="fas fa-file-upload"></i> Import from CV
+          </button>
+          <input type="file" id="quickCvFile" accept=".pdf,.docx" hidden onchange="handleQuickCvUpload(event)">
+        </div>
+
+        <form id="recommendForm" class="panel-form">
+          <div class="form-col full">
+            <label for="newSkillInput">Core Skills <span class="count-pill" id="skillBadgeCount">0</span></label>
+            <div class="skills-tag-editor" id="skillsTagEditor">
+              <div class="tags-wrapper" id="skillsTagWrapper"></div>
+              <div class="tag-input-row">
+                <input id="newSkillInput" maxlength="100" placeholder="Add skills (e.g. Python, SQL, Machine Learning)..." onkeydown="handleSkillInputKey(event)">
+                <button type="button" class="btn-ghost btn-sm" onclick="addSkillFromInput()">Add</button>
+              </div>
+            </div>
+            <textarea id="recommendSkills" hidden></textarea>
+            <span class="hint">Separate multiple skills with commas or press Enter.</span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-col">
+              <label for="preferredTitle">Target Job Title</label>
+              <input id="preferredTitle" maxlength="200" placeholder="e.g. Machine Learning Engineer">
+            </div>
+            <div class="form-col">
+              <label for="locationFilter">Preferred City</label>
+              <input id="locationFilter" maxlength="150" placeholder="e.g. Cairo">
+            </div>
+            <div class="form-col">
+              <label for="preferredCountry">Preferred Country</label>
+              <input id="preferredCountry" maxlength="100" placeholder="e.g. Egypt">
+            </div>
+          </div>
+
+          <details class="filter-details">
+            <summary><i class="fas fa-sliders-h"></i> Advanced Filters</summary>
+            <div class="form-row">
+              <div class="form-col">
+                <label for="countryFilter">Filter by Country</label>
+                <select id="countryFilter"><option value="">All countries</option></select>
+              </div>
+              <div class="form-col">
+                <label for="sourceFilter">Platform Source</label>
+                <select id="sourceFilter"><option value="">All sources</option></select>
+              </div>
+              <div class="form-col">
+                <label for="jobSearch">Title Contains</label>
+                <input id="jobSearch" maxlength="200" placeholder="Filter job titles">
+              </div>
+              <div class="form-col small-col">
+                <label for="topN">Results</label>
+                <input id="topN" type="number" min="1" max="50" value="10" required>
+              </div>
+            </div>
+          </details>
+
+          <div class="form-actions">
+            <button class="btn-primary" type="submit" id="recommendBtn">
+              <i class="fas fa-search"></i> Find Job Matches
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div id="recommendMeta" class="meta-container"></div>
+
+      <div id="recommendFilterToolbar" class="results-toolbar" style="display:none;">
+        <div class="toolbar-left">
+          <span class="toolbar-title">View:</span>
+          <button class="filter-chip active" id="sortBestBtn" onclick="setFilterSort('best', this)">Best Match</button>
+          <button class="filter-chip" id="sortTitleBtn" onclick="setFilterSort('title', this)">Title Alignment</button>
+          <button class="filter-chip" id="liveSkillsTabBtn" onclick="showLiveForSkills(this)"><i class="fas fa-bolt"></i> Live Openings for Your Skills</button>
+        </div>
+        <div class="toolbar-right">
+          <span id="resultsCountBadge" class="results-count-badge">0 results</span>
+        </div>
+      </div>
+
+      <div id="recommendResults" class="results-container" aria-live="polite">
+        <div class="empty-state">
+          <div class="empty-icon"><i class="fas fa-briefcase"></i></div>
+          <h2>Ready to match your skills</h2>
+          <p>Enter your core skills or upload your CV above to discover ranked opportunities and apply directly to live openings.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CV ANALYZER ===== -->
+  <section id="cv-analyzer" class="view">
+    <div class="page-simple-header">
+      <h1>CV Analyzer</h1>
+    </div>
+
+    <div class="view-layout">
+      <div class="panel-container">
+        <div class="upload-zone" id="uploadZone">
+          <div class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+          <h3>Drop your CV here</h3>
+          <p>PDF or DOCX · Maximum 10 MB</p>
+          <button type="button" class="btn-ghost" onclick="document.getElementById('cvFile').click()">
+            <i class="fas fa-folder-open"></i> Browse Files
+          </button>
+          <input type="file" id="cvFile" accept=".pdf,.docx" style="display:none">
+        </div>
+        <div id="uploadProgress" style="display:none;" class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="uploadProgressBar"></div>
+        </div>
+        <div id="cvFileName" class="cv-filename"></div>
+        <button class="btn-primary full" id="analyzeBtn" style="display:none;">
+          <i class="fas fa-sparkles"></i> Analyze CV &amp; Extract Core Skills
+        </button>
+      </div>
+      <div id="cvResults" class="results-container"></div>
+    </div>
+  </section>
+
+  <!-- ===== CV BUILDER ===== -->
+  <section id="cv-builder" class="view">
+    <div class="page-simple-header">
+      <h1>CV Builder</h1>
+    </div>
+
+    <div class="cv-builder-layout">
+      <div class="cv-editor-panel">
+        <div class="cv-section-editor">
+          <h4 class="cv-section-title"><i class="fas fa-user"></i> Personal Information</h4>
+          <div class="form-row">
+            <div class="form-col"><label for="cv-name">Full Name</label><input id="cv-name" type="text" placeholder="Ahmed Mohamed"></div>
+            <div class="form-col"><label for="cv-jobtitle">Job Title</label><input id="cv-jobtitle" type="text" placeholder="Machine Learning Engineer"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-col"><label for="cv-email">Email</label><input id="cv-email" type="email" placeholder="ahmed@email.com"></div>
+            <div class="form-col"><label for="cv-phone">Phone</label><input id="cv-phone" type="tel" placeholder="+20 10 0000 0000"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-col"><label for="cv-location">Location</label><input id="cv-location" type="text" placeholder="Cairo, Egypt"></div>
+            <div class="form-col"><label for="cv-linkedin">LinkedIn</label><input id="cv-linkedin" type="text" placeholder="linkedin.com/in/username"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-col"><label for="cv-github">GitHub</label><input id="cv-github" type="text" placeholder="github.com/username"></div>
+            <div class="form-col"><label for="cv-portfolio">Portfolio</label><input id="cv-portfolio" type="text" placeholder="myportfolio.com"></div>
+          </div>
+        </div>
+
+        <div class="cv-section-editor">
+          <h4 class="cv-section-title"><i class="fas fa-align-left"></i> Professional Summary</h4>
+          <textarea id="cv-summary" rows="3" placeholder="Results-driven engineer with experience building production ML pipelines and scalable backend APIs..."></textarea>
+        </div>
+
+        <div class="cv-section-editor">
+          <h4 class="cv-section-title"><i class="fas fa-briefcase"></i> Work Experience
+            <button type="button" class="add-entry-btn" aria-label="Add experience" onclick="addExperience()"><i class="fas fa-plus"></i> Add</button>
+          </h4>
+          <div id="cv-experience-list"></div>
+        </div>
+
+        <div class="cv-section-editor">
+          <h4 class="cv-section-title"><i class="fas fa-graduation-cap"></i> Education
+            <button type="button" class="add-entry-btn" aria-label="Add education" onclick="addEducation()"><i class="fas fa-plus"></i> Add</button>
+          </h4>
+          <div id="cv-education-list"></div>
+        </div>
+
+        <div class="cv-section-editor">
+          <h4 class="cv-section-title"><i class="fas fa-code"></i> Technical Skills</h4>
+          <textarea id="cv-skills" rows="2" placeholder="Python, SQL, Machine Learning, PyTorch, FastAPI, Docker"></textarea>
+        </div>
+
+        <div class="cv-section-editor">
+          <h4 class="cv-section-title"><i class="fas fa-project-diagram"></i> Projects
+            <button type="button" class="add-entry-btn" aria-label="Add project" onclick="addProject()"><i class="fas fa-plus"></i> Add</button>
+          </h4>
+          <div id="cv-projects-list"></div>
+        </div>
+
+        <div class="cv-section-editor">
+          <h4 class="cv-section-title"><i class="fas fa-certificate"></i> Certifications</h4>
+          <textarea id="cv-certs" rows="2" placeholder="DEPI Data Science & AI Track, AWS Solutions Architect"></textarea>
+        </div>
+
+        <div class="cv-section-editor">
+          <h4 class="cv-section-title"><i class="fas fa-language"></i> Languages</h4>
+          <input id="cv-langs" type="text" placeholder="Arabic (Native), English (Fluent)">
+        </div>
+
+        <div class="cv-export-bar">
+          <button type="button" class="btn-primary" onclick="exportPDF()"><i class="fas fa-file-pdf"></i> Export PDF</button>
+          <button type="button" class="btn-ghost" onclick="updatePreview()"><i class="fas fa-sync-alt"></i> Refresh Preview</button>
+        </div>
+      </div>
+
+      <div class="cv-preview-panel">
+        <div class="preview-header">
+          <h4><i class="fas fa-eye"></i> Live Preview</h4>
+          <span class="preview-badge">ATS-Friendly</span>
+        </div>
+        <div class="cv-preview" id="cvPreview">
+          <div class="cv-preview-empty">
+            <i class="fas fa-file-alt"></i>
+            <p>Fill in your details to see the print preview</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== AUTH (SIGN IN / REGISTER WITH OPTIONAL CV) ===== -->
+  <section id="auth" class="view">
+    <div class="auth-container">
+      <div class="auth-card">
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab active" id="tabLoginBtn" onclick="setAuthTab('login')">Sign In</button>
+          <button type="button" class="auth-tab" id="tabRegisterBtn" onclick="setAuthTab('register')">Create Account</button>
+        </div>
+
+        <form id="loginForm" class="panel-form">
+          <div class="form-col full">
+            <label for="loginEmail">Email Address</label>
+            <input id="loginEmail" type="email" required placeholder="you@example.com">
+          </div>
+          <div class="form-col full">
+            <label for="loginPassword">Password</label>
+            <input id="loginPassword" type="password" required placeholder="Enter your password">
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn-primary full" id="loginSubmitBtn">
+              <i class="fas fa-sign-in-alt"></i> Sign In
+            </button>
+          </div>
+        </form>
+
+        <form id="registerForm" class="panel-form" style="display:none;">
+          <div class="form-row">
+            <div class="form-col">
+              <label for="regName">Full Name</label>
+              <input id="regName" type="text" required minlength="2" maxlength="120" placeholder="Ahmed Sherif">
+            </div>
+            <div class="form-col">
+              <label for="regEmail">Email Address</label>
+              <input id="regEmail" type="email" required placeholder="ahmed@example.com">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-col">
+              <label for="regPassword">Password</label>
+              <input id="regPassword" type="password" required minlength="6" placeholder="Minimum 6 characters">
+            </div>
+            <div class="form-col">
+              <label for="regTitle">Preferred Job Title (Optional)</label>
+              <input id="regTitle" type="text" maxlength="200" placeholder="e.g. Machine Learning Engineer">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-col">
+              <label for="regLocation">Preferred Location (Optional)</label>
+              <input id="regLocation" type="text" maxlength="150" placeholder="e.g. Cairo">
+            </div>
+            <div class="form-col">
+              <label for="regExperience">Experience Level (Optional)</label>
+              <select id="regExperience">
+                <option value="">Select level…</option>
+                <option value="Student / Intern">Student / Intern</option>
+                <option value="Entry Level (0-2 yrs)">Entry Level (0-2 yrs)</option>
+                <option value="Mid Level (2-5 yrs)">Mid Level (2-5 yrs)</option>
+                <option value="Senior (5+ yrs)">Senior (5+ yrs)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-col full">
+            <label>Upload CV (Optional — Skip if you don't have one)</label>
+            <div class="upload-zone" id="regUploadZone" style="padding:18px;">
+              <p style="margin-bottom:8px;">Drop your PDF or DOCX resume to auto-extract skills, or skip and add skills manually.</p>
+              <button type="button" class="btn-ghost btn-sm" onclick="document.getElementById('regCvFile').click()">
+                <i class="fas fa-file-upload"></i> Choose CV File
+              </button>
+              <input type="file" id="regCvFile" accept=".pdf,.docx" hidden>
+              <div id="regCvStatus" class="hint" style="margin-top:8px;"></div>
+            </div>
+          </div>
+
+          <div class="form-col full">
+            <label for="regSkillInput">Skills (Review extracted skills or add manually)</label>
+            <div class="skills-tag-editor">
+              <div class="tags-wrapper" id="regSkillsWrapper"></div>
+              <div class="tag-input-row">
+                <input id="regSkillInput" maxlength="100" placeholder="Add a skill (e.g. Python, SQL)..." onkeydown="if(event.key==='Enter'){event.preventDefault();addRegSkill();}">
+                <button type="button" class="btn-ghost btn-sm" onclick="addRegSkill()">Add</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-primary full" id="regSubmitBtn">
+              <i class="fas fa-user-plus"></i> Create Account
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DASHBOARD ===== -->
+  <section id="dashboard" class="view">
+    <div class="page-simple-header">
+      <h1 id="dashWelcome">Dashboard</h1>
+    </div>
+
+    <div class="stats-grid" id="dashboardStats">
+      <div class="stat-card">
+        <span class="stat-label">Profile Completion</span>
+        <span class="stat-value" id="statCompletion">0%</span>
+        <div class="progress-track"><div class="progress-fill" id="statCompletionBar" style="width:0%"></div></div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Saved Skills</span>
+        <span class="stat-value" id="statSkills">0</span>
+        <span class="stat-sub">Core matching signals</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Applications</span>
+        <span class="stat-value" id="statApps">0</span>
+        <span class="stat-sub">Tracked submissions</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Saved Jobs</span>
+        <span class="stat-value" id="statSaved">0</span>
+        <span class="stat-sub">Bookmarked roles</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Viewed Jobs</span>
+        <span class="stat-value" id="statViewed">0</span>
+        <span class="stat-sub">Excluded from new matches</span>
+      </div>
+    </div>
+
+    <div class="dashboard-split">
+      <div class="panel-container">
+        <div class="panel-header">
+          <h3>Recent Applications</h3>
+          <button type="button" class="btn-ghost btn-sm" onclick="switchView('applications')">View All</button>
+        </div>
+        <div id="dashRecentApps" class="results-container"></div>
+      </div>
+      <div class="panel-container">
+        <div class="panel-header">
+          <h3>Recently Viewed</h3>
+          <button type="button" class="btn-ghost btn-sm" onclick="switchView('viewed-jobs')">View All</button>
+        </div>
+        <div id="dashRecentViewed" class="results-container"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SEARCH JOBS (MERGED LIVE + CATALOG SEARCH) ===== -->
+  <section id="search-jobs" class="view">
+    <div class="page-simple-header">
+      <h1>Search Jobs</h1>
+    </div>
+
+    <div class="view-layout">
+      <div class="panel-container">
+        <form id="catalogSearchForm" class="panel-form">
+          <div class="form-row">
+            <div class="form-col">
+              <label for="catSearchQ">Job Title or Skill</label>
+              <input id="catSearchQ" list="jobSuggestionsList" maxlength="200" autocomplete="off" placeholder="Start typing a job title or skill (e.g. Machine Learning, Python)...">
+              <datalist id="jobSuggestionsList"></datalist>
+            </div>
+            <div class="form-col">
+              <label for="catSearchLocation">City / Location</label>
+              <input id="catSearchLocation" maxlength="150" placeholder="e.g. Cairo, Remote">
+            </div>
+            <div class="form-col small-col-country">
+              <label for="catLiveCountry">Live Country</label>
+              <select id="catLiveCountry">
+                <option value="eg">Egypt (eg)</option>
+                <option value="us">United States (us)</option>
+                <option value="gb">United Kingdom (gb)</option>
+                <option value="ae">UAE (ae)</option>
+                <option value="sa">Saudi Arabia (sa)</option>
+                <option value="de">Germany (de)</option>
+                <option value="ca">Canada (ca)</option>
+                <option value="fr">France (fr)</option>
+              </select>
+            </div>
+            <div class="form-col">
+              <label for="catSearchCountry">Catalog Country</label>
+              <select id="catSearchCountry"><option value="">All countries</option></select>
+            </div>
+            <div class="form-col">
+              <label for="catSearchSource">Source</label>
+              <select id="catSearchSource"><option value="">All sources</option></select>
+            </div>
+          </div>
+          <div class="form-actions" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+            <label class="checkbox-inline">
+              <input type="checkbox" id="catExcludeSeen" checked>
+              Hide jobs I've already viewed or applied to
+            </label>
+            <button type="submit" class="btn-primary" id="catSearchBtn">
+              <i class="fas fa-search"></i> Search Jobs
+            </button>
+          </div>
+        </form>
+      </div>
+      <div id="catSearchMeta" class="meta-container"></div>
+      <div id="catSearchResults" class="results-container"></div>
+    </div>
+  </section>
+
+  <!-- ===== MY APPLICATIONS ===== -->
+  <section id="applications" class="view">
+    <div class="page-simple-header">
+      <h1>My Applications</h1>
+    </div>
+    <div class="results-toolbar" style="margin-bottom:16px;">
+      <div class="toolbar-left">
+        <span class="toolbar-title">Status:</span>
+        <button type="button" class="filter-chip active" onclick="loadApplications('', this)">All</button>
+        <button type="button" class="filter-chip" onclick="loadApplications('Applied', this)">Applied</button>
+        <button type="button" class="filter-chip" onclick="loadApplications('Interviewing', this)">Interviewing</button>
+        <button type="button" class="filter-chip" onclick="loadApplications('Offer', this)">Offer</button>
+        <button type="button" class="filter-chip" onclick="loadApplications('Rejected', this)">Rejected</button>
+      </div>
+    </div>
+    <div id="applicationsList" class="results-container"></div>
+  </section>
+
+  <!-- ===== SAVED JOBS ===== -->
+  <section id="saved-jobs" class="view">
+    <div class="page-simple-header">
+      <h1>Saved Jobs</h1>
+    </div>
+    <div id="savedJobsList" class="results-container"></div>
+  </section>
+
+  <!-- ===== VIEWED JOBS ===== -->
+  <section id="viewed-jobs" class="view">
+    <div class="page-simple-header">
+      <h1>Viewed Jobs</h1>
+    </div>
+    <div id="viewedJobsList" class="results-container"></div>
+  </section>
+
+  <!-- ===== MY PROFILE ===== -->
+  <section id="profile" class="view">
+    <div class="page-simple-header">
+      <h1>My Profile</h1>
+    </div>
+
+    <div class="view-layout">
+      <div class="panel-container">
+        <h2 style="margin-bottom:14px;">Account Information</h2>
+        <form id="profileForm" class="panel-form">
+          <div class="form-row">
+            <div class="form-col">
+              <label for="profName">Full Name</label>
+              <input id="profName" type="text" required minlength="2" maxlength="120">
+            </div>
+            <div class="form-col">
+              <label for="profEmail">Email</label>
+              <input id="profEmail" type="email" disabled>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-col">
+              <label for="profTitle">Preferred Job Title</label>
+              <input id="profTitle" type="text" maxlength="200" placeholder="e.g. Data Scientist">
+            </div>
+            <div class="form-col">
+              <label for="profLocation">Preferred Location</label>
+              <input id="profLocation" type="text" maxlength="150" placeholder="e.g. Cairo">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-col">
+              <label for="profEducation">Education</label>
+              <input id="profEducation" type="text" maxlength="120" placeholder="e.g. Bachelor's in Computer Science">
+            </div>
+            <div class="form-col">
+              <label for="profExperience">Experience Level</label>
+              <select id="profExperience">
+                <option value="">Select level…</option>
+                <option value="Student / Intern">Student / Intern</option>
+                <option value="Entry Level (0-2 yrs)">Entry Level (0-2 yrs)</option>
+                <option value="Mid Level (2-5 yrs)">Mid Level (2-5 yrs)</option>
+                <option value="Senior (5+ yrs)">Senior (5+ yrs)</option>
+              </select>
+            </div>
+            <div class="form-col">
+              <label for="profWorkType">Preferred Work Type</label>
+              <select id="profWorkType">
+                <option value="">Any</option>
+                <option value="Full-time">Full-time</option>
+                <option value="Remote">Remote</option>
+                <option value="Hybrid">Hybrid</option>
+                <option value="Internship">Internship</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn-primary" id="saveProfileBtn">
+              <i class="fas fa-save"></i> Save Profile
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel-container">
+        <div class="panel-header">
+          <div>
+            <h2>My Skills</h2>
+            <p>These skills power your personalized AI recommendations.</p>
+          </div>
+          <button type="button" class="btn-primary btn-sm" onclick="saveProfileSkills()">
+            <i class="fas fa-check"></i> Save Skills
+          </button>
+        </div>
+        <div class="skills-tag-editor">
+          <div class="tags-wrapper" id="profileSkillsWrapper"></div>
+          <div class="tag-input-row">
+            <input id="profileSkillInput" maxlength="100" placeholder="Add skill (e.g. PyTorch, Docker)..." onkeydown="if(event.key==='Enter'){event.preventDefault();addProfileSkill();}">
+            <button type="button" class="btn-ghost btn-sm" onclick="addProfileSkill()">Add</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-container">
+        <div class="panel-header">
+          <div>
+            <h2>Uploaded CVs</h2>
+            <p>Upload a new PDF or DOCX CV to store it on your account and extract skills.</p>
+          </div>
+          <button type="button" class="btn-ghost btn-sm" onclick="document.getElementById('profileCvFile').click()">
+            <i class="fas fa-cloud-upload-alt"></i> Upload CV
+          </button>
+          <input type="file" id="profileCvFile" accept=".pdf,.docx" hidden onchange="handleProfileCvUpload(event)">
+        </div>
+        <div id="profileResumesList"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="./app.js"></script>
+<script src="./platform.js"></script>
+</body>
+</html>
